@@ -12,21 +12,6 @@ const Login = () => {
   const { login, loading, error, user, clearError } = useAuth();
   const navigate = useNavigate();
 
-  // Test API connection
-  const testAPI = async () => {
-    try {
-      const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
-      console.log('Testing API connection to:', API_URL);
-      const response = await fetch(`${API_URL}/health`);
-      const data = await response.json();
-      console.log('API Health Check:', data);
-      alert(`API Status: ${data.status} - ${data.message}`);
-    } catch (error) {
-      console.error('API Test failed:', error);
-      alert(`API Test failed: ${error.message}`);
-    }
-  };
-
   // Redirect if already logged in
   useEffect(() => {
     if (user) {
@@ -48,14 +33,9 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log('Login form submitted with:', formData);
     const result = await login(formData);
-    console.log('Login result:', result);
     if (result.success) {
-      console.log('Login successful, navigating to dashboard');
       navigate('/dashboard');
-    } else {
-      console.log('Login failed:', result.error);
     }
   };
 
@@ -76,9 +56,6 @@ const Login = () => {
             <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-md">
               <div className="font-medium">Login Error:</div>
               <div className="text-sm mt-1">{error}</div>
-              <div className="text-xs mt-2 text-red-600">
-                API URL: {process.env.REACT_APP_API_URL || 'http://localhost:5000/api'}
-              </div>
             </div>
           )}
           
@@ -147,21 +124,12 @@ const Login = () => {
             </button>
           </div>
 
-          <div className="text-center space-y-4">
-            <button
-              type="button"
-              onClick={testAPI}
-              className="w-full btn-secondary text-sm"
-            >
-              Test API Connection
-            </button>
-
+          <div className="text-center">
             <p className="text-sm text-gray-600">
               Don't have an account?{' '}
               <Link
                 to="/register"
                 className="font-medium text-blue-600 hover:text-blue-500 underline cursor-pointer"
-                onClick={() => console.log('Register link clicked')}
               >
                 Sign up here
               </Link>

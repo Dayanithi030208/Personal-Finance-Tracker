@@ -60,26 +60,14 @@ const Register = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    console.log('Registration form submitted');
+    if (!validateForm()) return;
 
-    if (!validateForm()) {
-      console.log('Form validation failed');
-      return;
-    }
-
-    console.log('Form data:', formData);
     const { confirmPassword, ...registerData } = formData;
-    console.log('Sending registration data:', registerData);
-
     const result = await register(registerData);
-    console.log('Registration result:', result);
 
     if (result.success) {
-      console.log('Registration successful, navigating to dashboard');
       setSuccessMessage('Account created successfully! Redirecting...');
       setTimeout(() => navigate('/dashboard'), 1000);
-    } else {
-      console.log('Registration failed:', result.error);
     }
   };
 

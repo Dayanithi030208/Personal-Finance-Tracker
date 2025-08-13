@@ -11,20 +11,11 @@ const app = express();
 // Middleware
 app.use(express.json());
 
-// CORS configuration for deployment
-const corsOptions = {
-  origin: [
-    'http://localhost:3000',
-    'https://personal-finance-tracker-frontend.onrender.com',
-    'https://personal-finance-tracker-frontend.vercel.app',
-    // Add your actual frontend deployment URL here
-  ],
-  credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization']
-};
-
-app.use(cors(corsOptions));
+// Simple CORS configuration for localhost development
+app.use(cors({
+  origin: 'http://localhost:3000',
+  credentials: true
+}));
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
