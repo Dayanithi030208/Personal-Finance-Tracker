@@ -132,9 +132,13 @@ export const AuthProvider = ({ children }) => {
 
   // Login user
   const login = async (userData) => {
+    console.log('Login attempt with data:', userData);
+    console.log('API URL being used:', axios.defaults.baseURL);
     dispatch({ type: 'SET_LOADING', payload: true });
     try {
+      console.log('Making login request to:', axios.defaults.baseURL + '/auth/login');
       const response = await axios.post('/auth/login', userData);
+      console.log('Login response:', response.data);
       dispatch({
         type: 'AUTH_SUCCESS',
         payload: {
@@ -144,6 +148,9 @@ export const AuthProvider = ({ children }) => {
       });
       return { success: true };
     } catch (error) {
+      console.error('Login error:', error);
+      console.error('Error response:', error.response?.data);
+      console.error('Error status:', error.response?.status);
       const message = error.response?.data?.message || 'Login failed';
       dispatch({
         type: 'AUTH_ERROR',
