@@ -57,7 +57,7 @@ const authReducer = (state, action) => {
 };
 
 // Set up axios defaults
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const API_URL = process.env.REACT_APP_API_URL || 'https://personal-finance-tracker-of7q.onrender.com';
 axios.defaults.baseURL = API_URL;
 
 // Auth provider component
